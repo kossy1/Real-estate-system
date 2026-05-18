@@ -1,0 +1,69 @@
+/* Responsive improvements */
+@media (max-width: 640px) {
+  .property-card {
+    margin: 0 0.5rem;
+  }
+  
+  .input-field, .btn-primary, .btn-secondary {
+    font-size: 16px; /* Prevents zoom on mobile */
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  button, .property-card, [onClick] {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  button:active, .property-card:active {
+    transform: scale(0.98);
+    transition: transform 0.1s;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better touch targets on mobile */
+@media (max-width: 768px) {
+  button, 
+  .badge,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .property-card {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+
+/* Landscape mode improvements */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero-section {
+    min-height: 50vh;
+  }
+  
+  .property-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+/* Tablet improvements */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .property-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
